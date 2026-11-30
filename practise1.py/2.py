@@ -4468,5 +4468,5 @@ res=[]
 while heap:
     for i in range(teamSize+1):
         popp=heapq.heappop(heap)
-        if popp!=check+1:
+        if popp!=check+
             
