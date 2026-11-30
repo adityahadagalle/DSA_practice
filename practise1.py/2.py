@@ -4457,16 +4457,4 @@ print(output)
             
     
     
-nums = [1,1,2,2,3,3]
-teamSize = 3
-heap=[nums[i]for i in range(len(nums))]
-heapq.heapify(heap)
-output=0
-count=0
-check=0
-res=[]
-while heap:
-    for i in range(teamSize+1):
-        popp=heapq.heappop(heap)
-        if popp!=check+
-            
+
