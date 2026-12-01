@@ -4430,31 +4430,53 @@ import heapq
 #        heapq.heappush(heap,(p1+p2))
 # print(cost)
 
-nums = [1,1,2,2,3,3]
-teamSize = 3
-heap=[nums[i]for i in range(len(nums))]
-heapq.heapify(heap)
-output=0
-count=0
-check=0
-res=[]
-while heap:
-        if count<teamSize:
-            popp=heapq.heappop(heap)
-            if popp!=check+1:
-                continue
-            count+=1
-            check+=1
-        if count==teamSize:
-            output+=1
-            count=0
-            if heap:
-                k=heapq.heappop(heap)
-                check=popp-1
-                heapq.heappush(heap,popp)
+# nums = [1,1,2,2,3,3]
+# teamSize = 3
+# heap=[nums[i]for i in range(len(nums))]
+# heapq.heapify(heap)
+# output=0
+# count=0
+# check=0
+# res=[]
+# while heap:
+#         if count<teamSize:
+#             popp=heapq.heappop(heap)
+#             if popp!=check+1:
+#                 continue
+#             count+=1
+#             check+=1
+#         if count==teamSize:
+#             output+=1
+#             count=0
+#             if heap:
+#                 k=heapq.heappop(heap)
+#                 check=popp-1
+#                 heapq.heappush(heap,popp)
             
-print(output)        
+# print(output)        
             
     
     
+# nums = [1,1,2,2,3,3]
+# teamSize = 3
+# heap=[nums[i]for i in range(len(nums))]
+# heapq.heapify(heap)
+# output=0
+# count=0
+# check=0
+# res=[]
+# while heap:
+#     for i in range(teamSize+1):
+#         popp=heapq.heappop(heap)
+#         if popp!=check+
+            
+intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]
+sample1 = intervals[0]
+res = []
+for i in range( len(intervals)):
+    first = sample1[0]
+    end = max(sample1[1], intervals[i][1])
+    res.append([first, end])
+    sample1 = [first, end]
+print(res)
 
