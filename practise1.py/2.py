@@ -4469,14 +4469,51 @@ import heapq
 #     for i in range(teamSize+1):
 #         popp=heapq.heappop(heap)
 #         if popp!=check+
-            
-intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]
-sample1 = intervals[0]
-res = []
-for i in range( len(intervals)):
-    first = sample1[0]
-    end = max(sample1[1], intervals[i][1])
-    res.append([first, end])
-    sample1 = [first, end]
+# intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]]
+# newInterval = [4,8]
+
+# first1 = newInterval[0]
+# end1 = newInterval[1]
+
+# res = []
+
+# for i in range(len(intervals)):
+
+#     first2 = intervals[i][0]
+#     end2 = intervals[i][1]
+
+#     if end2 < first1:
+#         res.append([first2, end2])
+
+#     elif first2 > end1:
+#         res.append([first1, end1])
+
+#         first1 = first2
+#         end1 = end2
+
+#     else:
+#         first1 = min(first1, first2)
+#         end1 = max(end2, end1)
+
+# res.append([first1, end1])
+
+# print(res)
+
+
+
+firstList = [[10,12],[18,19]]
+
+secondList = [[1,6],[8,11],[13,17],[19,20]]
+i=0
+j=0
+res=[]
+while i <len(firstList) and j<len(secondList):
+    if firstList[i][0]<=secondList[j][1] and firstList[i][1]>=secondList[j][0]:
+        res.append([max(firstList[i][0],secondList[j][0]),min(firstList[i][1],secondList[j][1])])
+    if firstList[i][1]<secondList[j][1]:
+        i+=1
+    else:
+        j+=1
 print(res)
+
 
