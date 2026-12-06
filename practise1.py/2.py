@@ -4514,6 +4514,6 @@ while i <len(firstList) and j<len(secondList):
         i+=1
     else:
         j+=1
-print(res)
+
 
 
