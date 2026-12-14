@@ -4501,19 +4501,96 @@ import heapq
 
 
 
-firstList = [[10,12],[18,19]]
+# firstList = [[10,12],[18,19]]
 
-secondList = [[1,6],[8,11],[13,17],[19,20]]
-i=0
-j=0
-res=[]
-while i <len(firstList) and j<len(secondList):
-    if firstList[i][0]<=secondList[j][1] and firstList[i][1]>=secondList[j][0]:
-        res.append([max(firstList[i][0],secondList[j][0]),min(firstList[i][1],secondList[j][1])])
-    if firstList[i][1]<secondList[j][1]:
-        i+=1
-    else:
-        j+=1
+# secondList = [[1,6],[8,11],[13,17],[19,20]]
+# i=0
+# j=0
+# res=[]
+# while i <len(firstList) and j<len(secondList):
+#     if firstList[i][0]<=secondList[j][1] and firstList[i][1]>=secondList[j][0]:
+#         res.append([max(firstList[i][0],secondList[j][0]),min(firstList[i][1],secondList[j][1])])
+#     if firstList[i][1]<secondList[j][1]:
+#         i+=1
+#     else:
+#         j+=1
 
 
+# intervals = [[1,11],[1,100],[2,12],[11,22]]
+# intervals.sort(key=lambda x: x[1])
+# start1=intervals[0][0]
+# end1=intervals[0][1]
+# count=0
+# for i in range(1,len(intervals)):
+#     start2=intervals[i][0]
+#     end2=intervals[i][1]
+#     if end1>start2:
+#         count+=1
 
+#     else:
+  
+#         end1=end2
+
+        
+# print(count)
+
+
+# intervals =  [[1,6],[2,8],[7,12],[10,16]]
+# intervals.sort(key=lambda x: x[1])
+# start1=intervals[0][0]
+# end1=intervals[0][1]
+# count=0
+# for i in range(1,len(intervals)):
+#     start2=intervals[i][0]
+#     end2=intervals[i][1]
+#     if end1>=start2:
+#         continue
+
+#     else:
+  
+#         end1=end2
+#         count+=1
+# count+=1        
+# if count==0:
+#     count=len(intervals)
+# print(count)        
+
+nums = [2, -5, 1, -4, 3, -2]
+best=0
+maxx=0
+best1=0
+for i in range(len(nums)):
+    best=max((best+nums[i]),(nums[i]))
+    best1=max(abs(best),best1)
+    maxx=max(best1,best)
+print(maxx)    
+
+
+# nums = [-2, 3, -4]
+# best=float('-inf')
+# maxx=nums[0]  
+# minn=nums[0]
+# for i in range(len(nums)):
+#     v1=nums[i]
+#     v2=nums[i]*minn
+#     v3=nums[i]*maxx
+    
+#     maxx=max(maxx,max(v1,v2))
+#     minn=min(minn,min(v2,v3))
+#     best=max(minn,maxx)
+# print(best)    
+
+
+# nums = [1, -2, 0, 3]
+# best=nums[0]
+# maxx=nums[0]
+# deleted=False
+# for i in range(1,len(nums)):
+#     if not deleted:
+#         if best+nums[i]<best:
+#             deleted=True
+#             continue
+#     best=max(best+nums[i],nums[i])
+        
+#     maxx=max(maxx,best)
+# print(maxx)    
