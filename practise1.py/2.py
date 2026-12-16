@@ -4594,3 +4594,18 @@ print(maxx)
         
 #     maxx=max(maxx,best)
 # print(maxx)    
+
+
+nums = [1, -2, 0, 3]
+best=nums[0]
+maxx=nums[0]
+deleted=False
+for i in range(1,len(nums)):
+    if not deleted:
+        if best+nums[i]<best:
+            deleted=True
+            continue
+    best=max(best+nums[i],nums[i])
+        
+    maxx=max(maxx,best)
+print(maxx)    
