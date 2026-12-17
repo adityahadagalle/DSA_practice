@@ -4599,7 +4599,7 @@ print(maxx)
 nums = [1, -2, 0, 3]
 best=nums[0]
 maxx=nums[0]
-deleted=False
+deleted=False 
 for i in range(1,len(nums)):
     if not deleted:
         if best+nums[i]<best:
@@ -4609,3 +4609,23 @@ for i in range(1,len(nums)):
         
     maxx=max(maxx,best)
 print(maxx)    
+
+intervals =  [[1,6],[2,8],[7,12],[10,16]]
+intervals.sort(key=lambda x: x[1])
+start1=intervals[0][0]
+end1=intervals[0][1]
+count=0
+for i in range(1,len(intervals)):
+    start2=intervals[i][0]
+    end2=intervals[i][1]
+    if end1>=start2:
+        continue
+
+    else:
+  
+        end1=end2
+        count+=1
+count+=1        
+if count==0:
+    count=len(intervals)
+print(count)  
