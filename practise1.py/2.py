@@ -4653,17 +4653,5 @@ import heapq
 # print(globalmax)
 # print(max(ans,globalmax))
 
-nums = [7,6,4,3,1]
-minn=nums[0]
-maxx=0
-profit=0
-for i in range(1,len(nums)):
-    profit=nums[i]-minn
-    minn=min(nums[i],minn)
-    if profit<0:
-        continue
-    else:
-        maxx=max(maxx,profit)
-
-print(maxx)        
+   
     
