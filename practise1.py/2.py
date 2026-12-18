@@ -4555,15 +4555,15 @@ import heapq
 #     count=len(intervals)
 # print(count)        
 
-nums = [2, -5, 1, -4, 3, -2]
-best=0
-maxx=0
-best1=0
-for i in range(len(nums)):
-    best=max((best+nums[i]),(nums[i]))
-    best1=max(abs(best),best1)
-    maxx=max(best1,best)
-print(maxx)    
+# nums = [2, -5, 1, -4, 3, -2]
+# best=0
+# maxx=0
+# best1=0
+# for i in range(len(nums)):
+#     best=max((best+nums[i]),(nums[i]))
+#     best1=max(abs(best),best1)
+#     maxx=max(best1,best)
+# print(maxx)    
 
 
 # nums = [-2, 3, -4]
@@ -4595,37 +4595,75 @@ print(maxx)
 #     maxx=max(maxx,best)
 # print(maxx)    
 
-
-nums = [1, -2, 0, 3]
-best=nums[0]
-maxx=nums[0]
-deleted=False 
-for i in range(1,len(nums)):
-    if not deleted:
-        if best+nums[i]<best:
-            deleted=True
-            continue
-    best=max(best+nums[i],nums[i])
-        
-    maxx=max(maxx,best)
-print(maxx)    
-
-intervals =  [[1,6],[2,8],[7,12],[10,16]]
-intervals.sort(key=lambda x: x[1])
-start1=intervals[0][0]
-end1=intervals[0][1]
-count=0
-for i in range(1,len(intervals)):
-    start2=intervals[i][0]
-    end2=intervals[i][1]
-    if end1>=start2:
-        continue
-
-    else:
   
-        end1=end2
-        count+=1
-count+=1        
-if count==0:
-    count=len(intervals)
-print(count)  
+
+
+# class Solution:
+#     def maximumSum(self, arr: List[int]) -> int:
+
+#         noDelete = arr[0]
+#         oneDelete = float('-inf')
+#         ans = arr[0]
+
+#         for i in range(1, len(arr)):
+
+#             curr = arr[i]
+
+#             oneDelete = max(oneDelete + curr, noDelete)
+
+#             noDelete = max(curr, noDelete + curr)
+
+#             ans = max(ans, noDelete, oneDelete)
+
+#         return ans
+
+
+# nums =[5,-3,5]
+# maxx=0
+# take=0
+# for i in range(len(nums)+1):
+#     maxx=max(nums[i % len(nums)]+maxx,nums[i % len(nums)])
+#     take=max(take,maxx)
+    
+# print(take)    
+
+
+# nums = [-3, -2, -3]
+
+# maxx = nums[0]
+# globalmax = nums[0] 
+# minn=nums[0]
+# globalmin=nums[0]
+# tot=sum(nums)
+# for i in range(1, len(nums)):
+#     maxx=max(maxx+nums[i],nums[i])
+#     globalmax=max(maxx,globalmax)
+    
+#     minn=min(minn+nums[i],nums[i])
+#     globalmin=min(globalmin,minn)
+#     ans=tot-globalmin
+# if globalmax<0:
+#     print(globalmax)
+# else:
+#     print(max(ans,globalmax))
+    
+        
+# print(ans)
+# print(globalmin)
+# print(globalmax)
+# print(max(ans,globalmax))
+
+nums = [7,6,4,3,1]
+minn=nums[0]
+maxx=0
+profit=0
+for i in range(1,len(nums)):
+    profit=nums[i]-minn
+    minn=min(nums[i],minn)
+    if profit<0:
+        continue
+    else:
+        maxx=max(maxx,profit)
+
+print(maxx)        
+    
