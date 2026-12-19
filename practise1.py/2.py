@@ -4653,5 +4653,92 @@ import heapq
 # print(globalmax)
 # print(max(ans,globalmax))
 
-   
+# nums = [7,6,4,3,1]
+# minn=nums[0]
+# maxx=0
+# profit=0
+# for i in range(1,len(nums)):
+#     profit=nums[i]-minn
+#     minn=min(nums[i],minn)
+#     if profit<0:
+#         continue
+#     else:
+#         maxx=max(maxx,profit)
+
+# print(maxx)        
     
+    
+# nums = [5,4,-1,7,8]
+# count=0
+# high=nums[0]
+# best=0
+# for i in range(1,len(nums)):
+#     if nums[i]<0:
+#         count+=1
+#     high=max(nums[i]+high,nums[i])
+#     best=max(best,high)
+# if count>=1:
+#     print(best)
+# else:
+#     print(-1)
+
+
+
+
+
+# nums = [5, 2, -10, 4, 3]
+
+# best = float('-inf')
+# maxx = float('-inf')
+
+# for i in range(len(nums)):
+#     best = max(best + nums[i], nums[i])
+#     maxx = max(maxx, best)
+
+# print(maxx)    
+
+
+# nums = [ -2, 3, -4]
+# cur_max=nums[0]
+# final_max=nums[0]
+# cur_min=nums[0]
+# final_min=nums[0]
+# final=nums[0]
+# count=0
+# for i in range(1,len(nums)):
+#     if nums[i]==0:
+#         continue
+#     cur_max=max(nums[i]*cur_max,nums[i])
+
+#     final_max=max(final_max,cur_max)
+
+    
+#     cur_min=min(nums[i]*cur_min,nums[i])
+#     final_min=min(final_min,cur_min)
+
+#     final=max(final,max(final_max,final_min))
+# print(final)    
+
+
+# nums = [-1, -2]*7
+# k = 3
+# best = float('-inf')
+# maxx = float('-inf')
+
+# for i in range(len(nums)):
+#     best = max(best + nums[i], nums[i])
+#     maxx = max(maxx, best)
+
+# print(maxx) 
+
+
+nums = [-1, -2]*7
+k = 3
+best = float('-inf')
+maxx = float('-inf')
+
+for i in range(len(nums)):
+    best = max(best + nums[i], nums[i])
+    maxx = max(maxx, best)
+
+print(maxx) 
