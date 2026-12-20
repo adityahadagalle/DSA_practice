@@ -4742,3 +4742,25 @@ for i in range(len(nums)):
     maxx = max(maxx, best)
 
 print(maxx) 
+
+
+# nums = [ -2, 3, -4]
+# cur_max=nums[0]
+# final_max=nums[0]
+# cur_min=nums[0]
+# final_min=nums[0]
+# final=nums[0]
+# count=0
+# for i in range(1,len(nums)):
+#     if nums[i]==0:
+#         continue
+#     cur_max=max(nums[i]*cur_max,nums[i])
+
+#     final_max=max(final_max,cur_max)
+
+    
+#     cur_min=min(nums[i]*cur_min,nums[i])
+#     final_min=min(final_min,cur_min)
+
+#     final=max(final,max(final_max,final_min))
+# print(final)   
