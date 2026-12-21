@@ -4732,35 +4732,67 @@ import heapq
 # print(maxx) 
 
 
-nums = [-1, -2]*7
-k = 3
-best = float('-inf')
-maxx = float('-inf')
+# nums = [-1, -2]*7
+# k = 3
+# best = float('-inf')
+# maxx = float('-inf')
 
-for i in range(len(nums)):
-    best = max(best + nums[i], nums[i])
-    maxx = max(maxx, best)
+# for i in range(len(nums)):
+#     best = max(best + nums[i], nums[i])
+#     maxx = max(maxx, best)
 
-print(maxx) 
+# print(maxx) 
 
 
-# nums = [ -2, 3, -4]
-# cur_max=nums[0]
-# final_max=nums[0]
-# cur_min=nums[0]
-# final_min=nums[0]
-# final=nums[0]
-# count=0
-# for i in range(1,len(nums)):
-#     if nums[i]==0:
-#         continue
-#     cur_max=max(nums[i]*cur_max,nums[i])
+# nums = [-4, -4, -4, -4]
+# cur_max = nums[0]
+# final_max = nums[0]
 
-#     final_max=max(final_max,cur_max)
+# cur_min = nums[0]
+# final_min = nums[0]
 
+# final = nums[0]
+
+# for i in range(1, len(nums)):
     
-#     cur_min=min(nums[i]*cur_min,nums[i])
-#     final_min=min(final_min,cur_min)
+#     cur_max=max(cur_max*nums[i],nums[i])
+#     minn=cur_min
+#     cur_min=min(minn*nums[i],nums[i])
+#     cur_max2=max(minn*nums[i],nums[i])
+#     maxxx=max(cur_max2,cur_min,cur_max)
+#     final=max(final,maxxx)
+# print(final)
 
-#     final=max(final,max(final_max,final_min))
-# print(final)   
+
+
+# nums = [-2, 3, -4]
+
+# minending = nums[0]
+# maxending = nums[0]
+# res = nums[0]
+
+# for i in range(1, len(nums)):
+#     v1 = nums[i]
+#     v2 = minending * nums[i]
+#     v3 = maxending * nums[i]
+
+#     maxending = max(v1, v2, v3)
+#     minending = min(v1, v2, v3)
+
+#     res = max(res, maxending)
+
+# print(res)
+
+
+nums = [1, -3, 2, 3, -4]
+cur_max=nums[0]
+abss=abs(nums[0])
+cur_min=nums[0]
+for i in range(1,len(nums)):
+    maxx=cur_max
+    minn=cur_min
+    cur_max=max(nums[i]+maxx,nums[i],nums[i]+minn)
+    cur_min=min(nums[i]+maxx,nums[i],nums[i]+minn)
+    v1=max(nums[i],abs(cur_max),abs(cur_min))
+    abss=max(abss,v1)
+print(abss)
