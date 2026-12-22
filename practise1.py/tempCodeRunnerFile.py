@@ -1,3 +1,2 @@
 
-    abss=max(cur_max,cur_max2)
-    
+    mid=(left+right)//2

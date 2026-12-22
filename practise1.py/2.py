@@ -4732,7 +4732,7 @@ import heapq
 # print(maxx) 
 
 
-# nums = [-1, -2]*7
+# nums = [3, -2, 5, -1, 4]
 # k = 3
 # best = float('-inf')
 # maxx = float('-inf')
@@ -4784,15 +4784,108 @@ import heapq
 # print(res)
 
 
-nums = [1, -3, 2, 3, -4]
-cur_max=nums[0]
-abss=abs(nums[0])
-cur_min=nums[0]
-for i in range(1,len(nums)):
-    maxx=cur_max
-    minn=cur_min
-    cur_max=max(nums[i]+maxx,nums[i],nums[i]+minn)
-    cur_min=min(nums[i]+maxx,nums[i],nums[i]+minn)
-    v1=max(nums[i],abs(cur_max),abs(cur_min))
-    abss=max(abss,v1)
-print(abss)
+# nums = [1, -3, 2, 3, -4]
+# cur_max=nums[0]
+# abss=abs(nums[0])
+# cur_min=nums[0]
+# for i in range(1,len(nums)):
+#     maxx=cur_max
+#     minn=cur_min
+#     cur_max=max(nums[i]+maxx,nums[i],nums[i]+minn)
+#     cur_min=min(nums[i]+maxx,nums[i],nums[i]+minn)
+#     v1=max(nums[i],abs(cur_max),abs(cur_min))
+#     abss=max(abss,v1)
+# print(abss)
+
+
+
+# nums = [-5, -2, -8]
+
+
+# cur=nums[0]
+# maxx=nums[0]
+# first=0
+# lastt=0
+# cur_max=0
+# for i in range(1,len(nums)):
+#     cur=max(nums[i]+cur,nums[i])
+    
+#     maxx=max(maxx,cur)
+#     if cur==nums[i]:
+#         first=i
+#     if cur>=maxx:
+#         lastt=i
+#         cur_max=maxx
+# print(maxx)
+# print(first)
+# print(lastt)
+
+
+# nums = [3, -2, 5, -1, 4]
+# cur=nums[0]
+# final=nums[0]
+# last=nums[0]
+# for i in range(1,len(nums)):
+#     cur=max(nums[i]+cur,nums[i])
+#     final=max(final,cur)
+    
+#     if i%2!=0:
+#         last=max(last,cur)
+        
+        
+        
+# print(last)
+
+
+
+    
+# s = "abc"
+# chars = "abc"
+# vals = [-1, -1, -1]
+
+# nums = [ord(char) - ord('a') + 1 for char in s]
+
+# for i, char in enumerate(s):
+#     if char in chars:
+#         nums[i] = vals[chars.index(char)]
+# best = float('-inf')
+# maxx = float('-inf')
+
+# for i in range(len(nums)):
+#     best = max(best + nums[i], nums[i])
+#     maxx = max(maxx, best)
+
+# if maxx<0:
+#     print(0)
+# else:
+#     print(maxx)
+
+# nums = [12,17,15,13,10,11,12]
+
+# best = nums[0]
+# maxx = nums[0]
+
+# for i in range(1, len(nums)):
+#     if nums[i-1] < nums[i]:
+#         best = max(nums[i] + best, nums[i])
+#     else:
+#         best = nums[i]
+
+#     maxx = max(maxx, best)
+
+# print(maxx)
+        
+    
+nums = [-1, 0, 3, 5, 9, 12]
+target = 12
+left=0
+right=len(nums)-1
+while left<=right:
+    mid=(left+right)//2
+    if nums[mid]==target:
+        print(mid)
+        break
+    elif nums[mid]>target:
+        right=mid-1
+    else:
+        left=mid+1
