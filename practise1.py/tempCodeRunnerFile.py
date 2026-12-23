@@ -1,2 +1,2 @@
 
-    mid=(left+right)//2
+while left<right:

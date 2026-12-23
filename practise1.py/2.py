@@ -4876,16 +4876,90 @@ import heapq
 # print(maxx)
         
     
-nums = [-1, 0, 3, 5, 9, 12]
-target = 12
-left=0
-right=len(nums)-1
-while left<=right:
-    mid=(left+right)//2
-    if nums[mid]==target:
-        print(mid)
-        break
-    elif nums[mid]>target:
+# nums = [-1, 0, 3, 5, 9, 12]
+# target = 12
+# left=0
+# right=len(nums)-1
+# while left<=right:
+#     mid=(left+right)//2
+#     if nums[mid]==target:
+#         print(mid)
+#         break
+#     elif nums[mid]>target:
+#         right=mid-1
+#     else:
+#         left=mid+1
+
+# nums = [4, 5, 6, 7, 0, 1, 2]
+# target = 2
+# left=0
+# right=len(nums)-1
+# while left<=right:
+#     mid=(left+right)//2
+#     if nums[mid]==target:
+#         print(mid)
+#         break
+#     elif nums[mid]>=nums[left]:
+#         if nums[left]<=target<nums[mid]:
+#             right=mid-1
+#         else:
+#             left=mid+1
+#     else:
+#         if nums[right]>=target>nums[mid]:
+#             left=mid+1
+#         else:
+#             right=mid-1
+
+
+# nums = [4, 5, 6, 7, 0, 1, 2]
+# left = 0
+# right = len(nums) - 1
+
+# while left < right:
+#     mid = (left + right) // 2
+#     if nums[mid] > nums[right]:
+#         left = mid + 1
+#     else:
+#         right = mid
+
+# print(nums[left])
+
+# x=28
+# left=0
+# right=x
+# ans=float('-inf')
+# while left<=right:
+#     mid=(left+right)//2
+#     if mid*mid==x:
+#         print(True)
+#         break
+#     if mid*mid>=x:
+
+#         right=mid-1
+#     else:
+#         ans=mid
+#         left=mid+1
+# else:
+#     print(False)
+
+
+    
+nums = [3, 6, 7, 11]
+h = 8
+
+left = 1
+right =max(nums)
+ans=float('-inf')
+while left <= right:
+    count=0
+    mid = (left + right) // 2    
+    for num in nums:
+        count += (num + mid - 1) // mid
+        
+            
+    if count<=h:
+        ans=mid
         right=mid-1
     else:
         left=mid+1
+print(ans)
