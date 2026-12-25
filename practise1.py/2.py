@@ -4944,22 +4944,135 @@ import heapq
 
 
     
-nums = [3, 6, 7, 11]
-h = 8
+# nums = [3, 6, 7, 11]
+# h = 8
 
-left = 1
-right =max(nums)
-ans=float('-inf')
-while left <= right:
-    count=0
-    mid = (left + right) // 2    
-    for num in nums:
-        count += (num + mid - 1) // mid
+# left = 1
+# right =max(nums)
+# ans=float('-inf')
+# while left <= right:
+#     count=0
+#     mid = (left + right) // 2    
+#     for num in nums:
+#         count += (num + mid - 1) // mid
         
             
-    if count<=h:
+#     if count<=h:
+#         ans=mid
+#         right=mid-1
+#     else:
+#         left=mid+1
+# print(ans)
+
+
+# nums=[1, 2, 3, 1, 1]
+# days=4
+# left = max(nums)
+# right =sum(nums)
+# ans=float('-inf')
+# day=0
+# while left <= right:
+#     mid=(left+right)//2
+#     count=0
+#     day=1
+
+#     for i in range(len(nums)):
+#         count+=nums[i]
+#         if count>mid:
+#             day+=1
+#             count=nums[i]
+#     if day>days:
+#         left=mid+1
+#     else:
+#         right=mid-1
+#         ans=mid
+# print(ans)        
+
+
+
+# nums=[1, 2, 3, 1, 1]
+# days=4
+# left = max(nums)
+# right =sum(nums)
+# ans=float('-inf')
+# day=0
+# while left <= right:
+#     mid=(left+right)//2
+#     count=0
+#     day=0
+
+#     for i in range(len(nums)):
+#         count+=nums[i]
+#         if count>mid:
+#             day+=1
+#             count=nums[i]
+#     if day>days:
+#         left=mid+1
+#     else:
+#         right=mid
+#         ans=mid
+# print(ans)
+
+# nums = [1, 2, 3, 4, 5]
+# k=2
+# left=max(nums)
+# right=sum(nums)
+# ans=0
+# while left<=right:
+#     mid=(left+right)//2
+#     count=0
+#     k1=1
+#     for i in range(len(nums)):
+#         count+=nums[i]
+#         if count>mid:
+#             k1+=1
+#             count=nums[i]
+#     if k1>k:
+#         left=mid+1
+        
+#     else:
+#         ans=mid
+#         right=mid-1
+# print(ans)        
+
+
+nums=[1, 2, 3, 1, 1]
+days=4
+left = max(nums)
+right =sum(nums)
+ans=float('-inf')
+day=0
+while left <= right:
+    mid=(left+right)//2
+    count=0
+    day=0
+
+    for i in range(len(nums)):
+        count+=nums[i]
+        if count>mid:
+            day+=1
+            count=nums[i]
+    if day>days:
+        left=mid+1
+    else:
+        right=mid
         ans=mid
+print(ans)
+
+x=28
+left=0
+right=x
+ans=float('-inf')
+while left<=right:
+    mid=(left+right)//2
+    if mid*mid==x:
+        print(True)
+        break
+    if mid*mid>=x:
+
         right=mid-1
     else:
+        ans=mid
         left=mid+1
-print(ans)
+else:
+    print(False)
