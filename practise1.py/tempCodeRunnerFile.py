@@ -1,2 +1,2 @@
 
-while left<right:
+for i in range(len(nums)):

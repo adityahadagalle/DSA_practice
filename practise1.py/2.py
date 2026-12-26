@@ -5036,43 +5036,84 @@ import heapq
 # print(ans)        
 
 
-nums=[1, 2, 3, 1, 1]
-days=4
-left = max(nums)
-right =sum(nums)
-ans=float('-inf')
-day=0
-while left <= right:
-    mid=(left+right)//2
-    count=0
-    day=0
+# nums=[1, 2, 3, 1, 1]
+# days=4
+# left = max(nums)
+# right =sum(nums)
+# ans=float('-inf')
+# day=0
+# while left <= right:
+#     mid=(left+right)//2
+#     count=0
+#     day=0
 
-    for i in range(len(nums)):
-        count+=nums[i]
-        if count>mid:
-            day+=1
-            count=nums[i]
-    if day>days:
-        left=mid+1
+#     for i in range(len(nums)):
+#         count+=nums[i]
+#         if count>mid:
+#             day+=1
+#             count=nums[i]
+#     if day>days:
+#         left=mid+1
+#     else:
+#         right=mid
+#         ans=mid
+# print(ans)
+
+# x=28
+# left=0
+# right=x
+# ans=float('-inf')
+# while left<=right:
+#     mid=(left+right)//2
+#     if mid*mid==x:
+#         print(True)
+#         break
+#     if mid*mid>=x:
+
+#         right=mid-1
+#     else:
+#         ans=mid
+#         left=mid+1
+# else:
+#     print(False)\\
+    
+    
+    
+# nums=[1,2,3,4,5]
+# res=[-1]*len(nums)
+# stack=[]
+# for i in range(len(nums)):
+#     while stack and nums[i]>nums[stack[-1]]:
+#         k=stack.pop()
+#         res[k]=nums[i]
+#     stack.append(i)
+# print(res)
+
+
+
+
+# nums = [30, 40, 50, 60]
+# res=[0]*len(nums)
+# stack=[]
+
+# for i in range(len(nums)):
+#     while stack and nums[i]>nums[stack[-1]]:
+#         k=stack.pop()
+#         res[k]=i-k
+#     stack.append(i)
+# print(res)    
+
+nums=  [0, 80, 60, 70, 60, 75, 85]
+res=[1]*len(nums)
+stack=[]
+for i in range(len(nums)):
+    while stack and nums[i]>=nums[stack[-1]]:
+        k=stack.pop()
+    if stack:
+        res[i]=i-stack[-1]
     else:
-        right=mid
-        ans=mid
-print(ans)
+        res[i]=i+1
+    stack.append(i)
+print(res)    
 
-x=28
-left=0
-right=x
-ans=float('-inf')
-while left<=right:
-    mid=(left+right)//2
-    if mid*mid==x:
-        print(True)
-        break
-    if mid*mid>=x:
-
-        right=mid-1
-    else:
-        ans=mid
-        left=mid+1
-else:
-    print(False)
+[50, 20, 30, 25, 40, 10, 60]
