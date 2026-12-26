@@ -1,2 +1,2 @@
 
-for i in range(len(nums)):
+stack=[]

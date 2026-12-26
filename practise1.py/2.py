@@ -5103,17 +5103,65 @@ import heapq
 #     stack.append(i)
 # print(res)    
 
-nums=  [0, 80, 60, 70, 60, 75, 85]
-res=[1]*len(nums)
-stack=[]
-for i in range(len(nums)):
-    while stack and nums[i]>=nums[stack[-1]]:
-        k=stack.pop()
-    if stack:
-        res[i]=i-stack[-1]
-    else:
-        res[i]=i+1
-    stack.append(i)
-print(res)    
+# nums=  [0, 80, 60, 70, 60, 75, 85]
+# res=[1]*len(nums)
+# stack=[]
+# for i in range(len(nums)):
+#     while stack and nums[i]>=nums[stack[-1]]:
+#         k=stack.pop()
+#     if stack:
+#         res[i]=i-stack[-1]
+#     else:
+#         res[i]=i+1
+#     stack.append(i)
+# print(res)    
 
-[50, 20, 30, 25, 40, 10, 60]
+# nums=[4,5,2,10,8]
+# res=[-1]*len(nums)
+# stack=[]
+# k=0
+# for i in range(len(nums)):
+#     while stack and  nums[i]<nums[stack[-1]]:
+#         k=stack.pop()
+#     if stack:
+#         res[i]=nums[stack[-1]]
+#     else:
+#         res[i]=-1
+#     stack.append(i)
+# print(res)    
+
+
+# nums=[3,5,-6,2,-1,4]
+# stack=[]
+
+# for i in range(len(nums)):
+#     if nums[i]<0:
+#         while stack and abs(nums[i])>stack[-1] :
+#             stack.pop()
+#         if stack and stack[-1]>0:
+#             if stack and stack[-1]==abs(nums[i]):
+#                 stack.pop()
+#         else:
+#             stack.append(nums[i])
+#     else:
+#             stack.append(nums[i])            
+# print(stack)
+
+
+num = "12345"
+k = 2
+nums=list(num)
+stack=[nums[0]]
+for i in range(1,len(nums)):
+
+        while stack and stack[-1]>nums[i] and k>0:
+            stack.pop()
+            k-=1
+        
+        else:
+            stack.append(nums[i])
+if k > 0:
+    stack = stack[:-k]
+
+res = "".join(stack).lstrip('0') or '0'
+print(res)  # "200"
